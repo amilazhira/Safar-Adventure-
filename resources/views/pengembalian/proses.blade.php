@@ -52,7 +52,7 @@
 
             <div class="form-group">
                 <label for="denda">Denda (Rp)</label>
-                <input type="number" id="denda" name="denda" min="0" step="1000" value="{{ old('denda', $dendaOtomatis) }}"
+                <input type="number" id="denda" name="denda" min="0" step="1" value="{{ old('denda', $dendaOtomatis) }}"
                        class="form-control @error('denda') is-invalid @enderror">
                 <p class="form-hint">
                     @if ($hariTerlambat > 0)

@@ -79,7 +79,7 @@
             @foreach ($rincian as $item)
                 <div class="form-group">
                     <label for="anggaran-{{ $loop->index }}">{{ $item['kategori'] }} (Rp)</label>
-                    <input type="number" id="anggaran-{{ $loop->index }}" name="anggaran[{{ $item['kategori'] }}]" min="0" step="1000"
+                    <input type="number" id="anggaran-{{ $loop->index }}" name="anggaran[{{ $item['kategori'] }}]" min="0" step="1"
                            value="{{ old('anggaran.' . $item['kategori'], $item['anggaran'] ?: '') }}"
                            class="form-control @error('anggaran.' . $item['kategori']) is-invalid @enderror" placeholder="0">
                     @error('anggaran.' . $item['kategori']) <div class="invalid-feedback">{{ $message }}</div> @enderror

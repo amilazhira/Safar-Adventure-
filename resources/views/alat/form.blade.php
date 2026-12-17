@@ -61,7 +61,7 @@
 
             <div class="form-group">
                 <label for="harga_per_hari">Harga per hari (Rp)</label>
-                <input type="number" id="harga_per_hari" name="harga_per_hari" min="0" step="1000" value="{{ old('harga_per_hari', $alat->harga_per_hari) }}"
+                <input type="number" id="harga_per_hari" name="harga_per_hari" min="0" step="1" value="{{ old('harga_per_hari', $alat->harga_per_hari) }}"
                        class="form-control @error('harga_per_hari') is-invalid @enderror" placeholder="0">
                 @error('harga_per_hari') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
