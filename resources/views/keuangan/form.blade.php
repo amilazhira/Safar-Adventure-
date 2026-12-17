@@ -40,7 +40,7 @@
 
             <div class="form-group">
                 <label for="nominal">Nominal (Rp)</label>
-                <input type="number" id="nominal" name="nominal" min="1" step="1000" value="{{ old('nominal', $transaksi->nominal) }}"
+                <input type="number" id="nominal" name="nominal" min="1" step="1" value="{{ old('nominal', $transaksi->nominal) }}"
                        class="form-control @error('nominal') is-invalid @enderror" placeholder="0">
                 @error('nominal') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
