@@ -48,22 +48,24 @@ class BudgetController extends Controller
 
         $data = $request->validate([
             'anggaran' => ['required', 'array'],
-            'anggaran.*' => ['nullable', 'integer', 'min:0'],
+            'anggaran.*' => ['nullable', 'integer', 'min:0', 'max:4294967295'],
         ], [
             'anggaran.*.integer' => 'Anggaran harus berupa angka.',
             'anggaran.*.min' => 'Anggaran tidak boleh minus.',
+            'anggaran.*.max' => 'Anggaran maksimal Rp 4.294.967.295.',
         ]);
 
         foreach (Budget::daftarKategori() as $kategori) {
             $nominal = (int) ($data['anggaran'][$kategori] ?? 0);
 
+            $anggaranTersimpan = Budget::whereDate('bulan', $bulan)->where('kategori', $kategori)->first();
+
             if ($nominal > 0) {
-                Budget::updateOrCreate(
-                    ['bulan' => $bulan->toDateString(), 'kategori' => $kategori],
-                    ['nominal' => $nominal],
-                );
+                $anggaranTersimpan
+                    ? $anggaranTersimpan->update(['nominal' => $nominal])
+                    : Budget::create(['bulan' => $bulan, 'kategori' => $kategori, 'nominal' => $nominal]);
             } else {
-                Budget::whereDate('bulan', $bulan)->where('kategori', $kategori)->delete();
+                $anggaranTersimpan?->delete();
             }
         }
 
